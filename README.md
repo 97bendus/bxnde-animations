@@ -4,7 +4,7 @@
 
 **Emotes, dances, poses and walking styles in a clean menu you can walk with — 5 categories, quick keys, shared emotes.**
 
-![version](https://img.shields.io/badge/version-1.2.1-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-1.2.3-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -37,22 +37,38 @@ Emotes, dances, prop emotes, shared emotes, walking styles and moods for FiveM, 
 - Quick keys of older animation scripts (`dpkeybinds` table) are moved over automatically.
 
 ## Requirements
-
 - [oxmysql](https://github.com/overextended/oxmysql)
-- bxnde-bridge >= 0.16.0 (key hints and notifications through bxnde-interface or your notify resource)
+- bxnde-bridge 0.19.0 or newer
+- A framework: QBCore, Qbox, ESX or qs-core (or none, for the standalone parts)
+- Optional: bxnde-interface (the bxnde look for notifications, menus, key hints...)
 
 ## Installation
 
-1. Put the `bxnde-animations` folder in your resources. Remove other emote menus (dpemotes, rpemotes...).
-2. `server.cfg`:
-   ```
+1. **Download** `bxnde-animations` from the [Cfx.re portal](https://portal.cfx.re/assets/granted-assets) (Granted assets) and unzip it.
+2. **Put the folder** in your resources, for example `resources/[bxnde]/bxnde-animations`. Keep the folder name `bxnde-animations`: exports and events use it.
+3. **Install bxnde-bridge** 0.19.0 or newer (free, it connects the script to your framework, inventory, notify...) and [oxmysql](https://github.com/overextended/oxmysql) if you have not yet.
+4. Remove other emote menus (dpemotes, rpemotes, scully_emotemenu...) or stop them, they use the same keys and commands.
+5. **server.cfg**: start it after oxmysql, your framework, your inventory and bxnde-bridge:
+   ```cfg
    ensure oxmysql
+   ensure qb-core              # your framework: qb-core / qbx_core / es_extended / qs-core
+   ensure ox_inventory         # your inventory (any supported one)
    ensure bxnde-bridge
+   ensure bxnde-interface      # optional: the bxnde UI
    ensure bxnde-animations
    ```
-3. In game: `/animationsconfig`.
+6. **Permissions**: the settings panel opens for players with the `command` ACE (usually admins); the `bxnde-animations.admin` ACE always has full access:
+   ```cfg
+   add_ace group.admin command allow
+   add_principal identifier.fivem:1234567 group.admin   # you
+   ```
+   Who can do what is then set in game. Locked out? Server console: `bxnde-animations:resetperms`.
+7. **Start the server.** No SQL import: the `bxnde_animations_*` tables are created automatically. The console shows `[bxnde-animations] started (v1.2.3)`.
+8. **Set it up in game**:
+   - `/animationsconfig`: keys, commands, categories, walk styles, permissions.
+   - Players open the menu with **F3** or `/animations`.
 
-No SQL import is needed, the `bxnde_animations_*` tables are created automatically.
+**Updating**: download the new version, replace the `bxnde-animations` folder and restart it. Settings and data stay in the database (older data is converted on the first start). The server console tells you when an update is out.
 
 ## Commands
 
