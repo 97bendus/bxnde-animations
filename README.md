@@ -4,7 +4,7 @@
 
 **Emotes, dances, poses and walking styles in a clean menu you can walk with — 5 categories, quick keys, shared emotes.**
 
-![version](https://img.shields.io/badge/version-1.3.0-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
+![version](https://img.shields.io/badge/version-1.3.1-3b82f6?style=for-the-badge) ![FiveM](https://img.shields.io/badge/FiveM-resource-f97316?style=for-the-badge) ![frameworks](https://img.shields.io/badge/frameworks-QBCore%20%2F%20Qbox%20%2F%20ESX-22c55e?style=for-the-badge) ![languages](https://img.shields.io/badge/languages-15-a855f7?style=for-the-badge) ![config](https://img.shields.io/badge/config-in%20game-0ea5e9?style=for-the-badge)
 
 </div>
 
@@ -38,7 +38,7 @@ Emotes, dances, prop emotes, shared emotes, walking styles and moods for FiveM, 
 
 ## Requirements
 - [oxmysql](https://github.com/overextended/oxmysql)
-- bxnde-bridge 0.19.0 or newer
+- bxnde-bridge 0.21.0 or newer
 - A framework: QBCore, Qbox, ESX or qs-core (or none, for the standalone parts)
 - Optional: bxnde-interface (the bxnde look for notifications, menus, key hints...)
 
@@ -46,7 +46,7 @@ Emotes, dances, prop emotes, shared emotes, walking styles and moods for FiveM, 
 
 1. **Download** `bxnde-animations` from the [Cfx.re portal](https://portal.cfx.re/assets/granted-assets) (Granted assets) and unzip it.
 2. **Put the folder** in your resources, for example `resources/[bxnde]/bxnde-animations`. Keep the folder name `bxnde-animations`: exports and events use it.
-3. **Install bxnde-bridge** 0.19.0 or newer (free, it connects the script to your framework, inventory, notify...) and [oxmysql](https://github.com/overextended/oxmysql) if you have not yet.
+3. **Install bxnde-bridge** 0.21.0 or newer (free, it connects the script to your framework, inventory, notify...) and [oxmysql](https://github.com/overextended/oxmysql) if you have not yet.
 4. Remove other emote menus (dpemotes, rpemotes, scully_emotemenu...) or stop them, they use the same keys and commands.
 5. **server.cfg**: start it after oxmysql, your framework, your inventory and bxnde-bridge:
    ```cfg
